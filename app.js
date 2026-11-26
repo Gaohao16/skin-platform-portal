@@ -684,6 +684,9 @@
     for (const s of sections) {
       if (s.offsetTop <= y) current = s;
     }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = sections.at(-1);
+    }
     if (!current) return;
     for (const link of navLinks) {
       const active = link.hash === "#" + current.id;

@@ -26,9 +26,9 @@
       <a href="#overview" class="active" aria-current="location">总览与架构</a>
       <a href="#digital-twin">3D 数字孪生</a>
       <a href="#data-catalog">多模态数据索引</a>
-      <a href="#repositories">GitHub 数字资产</a>
       <a href="#atlas">皮肤参考图谱</a>
       <a href="#world-model">组织世界模型</a>
+      <a href="#repositories">GitHub 数字资产</a>
     </nav>
     <div class="topbar-cta">
       <span class="pill-badge">同步更新 · 2026-11-25</span>
@@ -171,63 +171,11 @@
     </div>
   </section>
 
-  <section id="repositories" class="band" aria-labelledby="repo-heading">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">04 · GITHUB REPOSITORIES</div>
-        <h2 id="repo-heading">GitHub 数字资产仓库</h2>
-        <p>从网页成果进入带版本的图谱、代码与验证记录。复现从指定版本开始，按仓库说明获取对应数据和环境。GitHub 访问权限由仓库管理。</p>
-      </div>
-      <div class="repo-grid">
-        <article class="repo-card">
-          <div class="repo-header">
-            <div>
-              <p class="repo-kind">皮肤参考图谱与新文库接入</p>
-              <h3><a href="https://github.com/Gaohao16/skin-automation-lab" target="_blank" rel="noopener">Gaohao16 / skin-automation-lab</a></h3>
-            </div>
-          </div>
-          <div class="repo-versions" aria-label="图谱与代码版本">
-            <a class="btn sm" href="https://github.com/Gaohao16/skin-automation-lab/releases/tag/v1.0.0" target="_blank" rel="noopener">图谱与权重 v1.0.0</a>
-            <a class="btn sm" href="https://github.com/Gaohao16/skin-automation-lab/releases/tag/v1.0.1" target="_blank" rel="noopener">接入代码 v1.0.1</a>
-          </div>
-          <ul class="repo-files" aria-label="图谱仓库复现文件">
-            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/docs/REPRODUCE.md" target="_blank" rel="noopener"><code>docs/REPRODUCE.md</code><span>复现步骤与新文库接入</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/pipeline/map_query.py" target="_blank" rel="noopener"><code>pipeline/map_query.py</code><span>固定参考映射代码</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/environment/windows-py311-cu128.lock" target="_blank" rel="noopener"><code>windows-py311-cu128.lock</code><span>Python 与 CUDA 依赖锁</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/catalog/identity_hierarchy.csv" target="_blank" rel="noopener"><code>catalog/identity_hierarchy.csv</code><span>谱系、类型与亚型计数源表</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/validation/clean_install_mapping.json" target="_blank" rel="noopener"><code>validation/clean_install_mapping.json</code><span>独立安装验证记录</span></a></li>
-          </ul>
-          <p class="repo-proof">v1.0.1 独立安装后，384 个示例细胞的标签与参考坐标逐项一致，7 项回归测试通过。</p>
-        </article>
-        <article class="repo-card">
-          <div class="repo-header">
-            <div>
-              <p class="repo-kind">皮肤组织预测与留出评价</p>
-              <h3><a href="https://github.com/Gaohao16/skin-tissue-world-model" target="_blank" rel="noopener">Gaohao16 / skin-tissue-world-model</a></h3>
-            </div>
-          </div>
-          <div class="repo-versions" aria-label="模型与图版版本">
-            <a class="btn sm" href="https://github.com/Gaohao16/skin-tissue-world-model/releases/tag/v0.3.0" target="_blank" rel="noopener">模型基线 v0.3.0</a>
-            <a class="btn sm" href="https://github.com/Gaohao16/skin-tissue-world-model/tree/v0.3.1" target="_blank" rel="noopener">轨迹图版 v0.3.1</a>
-          </div>
-          <ul class="repo-files" aria-label="组织模型仓库复现文件">
-            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/README.md" target="_blank" rel="noopener"><code>README.md</code><span>模型训练、调用与图版重建</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/scripts/train_joint_model.py" target="_blank" rel="noopener"><code>scripts/train_joint_model.py</code><span>联合模型训练代码</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/data/joint/sources.json" target="_blank" rel="noopener"><code>data/joint/sources.json</code><span>训练输入与来源清单</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/results/joint_v1/reproduction_sha256.tsv" target="_blank" rel="noopener"><code>results/joint_v1/reproduction_sha256.tsv</code><span>复现文件的 SHA-256 对照</span></a></li>
-            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/results/joint_v1/rna_error_by_unit.csv" target="_blank" rel="noopener"><code>results/joint_v1/rna_error_by_unit.csv</code><span>逐留出单位的预测误差</span></a></li>
-          </ul>
-          <p class="repo-proof">v0.3.0 发布记录显示，21 个数据、模型与图版文件的 SHA-256 一致，8 项软件测试通过。</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: Full-Cycle Skin Reference Atlases -->
+  <!-- Section 4: Full-Cycle Skin Reference Atlases -->
   <section id="atlas" class="band">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">05 · SKIN REFERENCE ATLASES</div>
+        <div class="eyebrow">04 · SKIN REFERENCE ATLASES</div>
         <h2>皮肤参考图谱</h2>
         <p>联合图谱将人体皮肤、皮肤类器官和工程化 3D 皮肤放在同一坐标中。三套独立图谱分别展示人体年龄覆盖、类器官发育和工程化模型组成。每套图谱均配有整合方法评测附图。</p>
       </div>
@@ -268,11 +216,11 @@
     </div>
   </section>
 
-  <!-- Section 6: Skin Tissue Virtual World Model -->
+  <!-- Section 5: Skin Tissue Virtual World Model -->
   <section id="world-model" class="band">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">06 · SKIN TISSUE VIRTUAL WORLD MODEL</div>
+        <div class="eyebrow">05 · SKIN TISSUE VIRTUAL WORLD MODEL</div>
         <h2>皮肤组织虚拟世界模型：从 v0.3.0 实测基线到 L1–L3 全模态闭环</h2>
         <p>遵循“先总览、再机理、后留出检验、再平台演进”的科学路径，完整展示不完全多模态共享编码（z₁–z₃）、岭回归变化量转移（Forecast = x₀ + Δx）、诚实留出评价结果及面向六大模块的 L1–L3 升级框架。</p>
       </div>
@@ -322,6 +270,58 @@
             21 个核心文件与 8 项单元测试全部通过端到端 SHA-256 复现；但纯公开数据仅 28 对且缺乏同芯片配对屏障功能实测，无法超越群体同日均值——正需依托本实验室产出高密度“电光声 + 平行多组学”配对数据，推动模型演进至 L2–L3。
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="repositories" class="band" aria-labelledby="repo-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">06 · GITHUB REPOSITORIES</div>
+        <h2 id="repo-heading">GitHub 数字资产仓库</h2>
+        <p>从网页成果进入带版本的图谱、代码与验证记录。复现从指定版本开始，按仓库说明获取对应数据和环境。GitHub 访问权限由仓库管理。</p>
+      </div>
+      <div class="repo-grid">
+        <article class="repo-card">
+          <div class="repo-header">
+            <div>
+              <p class="repo-kind">皮肤参考图谱与新文库接入</p>
+              <h3><a href="https://github.com/Gaohao16/skin-automation-lab" target="_blank" rel="noopener">Gaohao16 / skin-automation-lab</a></h3>
+            </div>
+          </div>
+          <div class="repo-versions" aria-label="图谱与代码版本">
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-automation-lab/releases/tag/v1.0.0" target="_blank" rel="noopener">图谱与权重 v1.0.0</a>
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-automation-lab/releases/tag/v1.0.1" target="_blank" rel="noopener">接入代码 v1.0.1</a>
+          </div>
+          <ul class="repo-files" aria-label="图谱仓库复现文件">
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/docs/REPRODUCE.md" target="_blank" rel="noopener"><code>docs/REPRODUCE.md</code><span>复现步骤与新文库接入</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/pipeline/map_query.py" target="_blank" rel="noopener"><code>pipeline/map_query.py</code><span>固定参考映射代码</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/environment/windows-py311-cu128.lock" target="_blank" rel="noopener"><code>windows-py311-cu128.lock</code><span>Python 与 CUDA 依赖锁</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/catalog/identity_hierarchy.csv" target="_blank" rel="noopener"><code>catalog/identity_hierarchy.csv</code><span>谱系、类型与亚型计数源表</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/validation/clean_install_mapping.json" target="_blank" rel="noopener"><code>validation/clean_install_mapping.json</code><span>独立安装验证记录</span></a></li>
+          </ul>
+          <p class="repo-proof">v1.0.1 独立安装后，384 个示例细胞的标签与参考坐标逐项一致，7 项回归测试通过。</p>
+        </article>
+        <article class="repo-card">
+          <div class="repo-header">
+            <div>
+              <p class="repo-kind">皮肤组织预测与留出评价</p>
+              <h3><a href="https://github.com/Gaohao16/skin-tissue-world-model" target="_blank" rel="noopener">Gaohao16 / skin-tissue-world-model</a></h3>
+            </div>
+          </div>
+          <div class="repo-versions" aria-label="模型与图版版本">
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-tissue-world-model/releases/tag/v0.3.0" target="_blank" rel="noopener">模型基线 v0.3.0</a>
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-tissue-world-model/tree/v0.3.1" target="_blank" rel="noopener">轨迹图版 v0.3.1</a>
+          </div>
+          <ul class="repo-files" aria-label="组织模型仓库复现文件">
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/README.md" target="_blank" rel="noopener"><code>README.md</code><span>模型训练、调用与图版重建</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/scripts/train_joint_model.py" target="_blank" rel="noopener"><code>scripts/train_joint_model.py</code><span>联合模型训练代码</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/data/joint/sources.json" target="_blank" rel="noopener"><code>data/joint/sources.json</code><span>训练输入与来源清单</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/results/joint_v1/reproduction_sha256.tsv" target="_blank" rel="noopener"><code>results/joint_v1/reproduction_sha256.tsv</code><span>复现文件的 SHA-256 对照</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/results/joint_v1/rna_error_by_unit.csv" target="_blank" rel="noopener"><code>results/joint_v1/rna_error_by_unit.csv</code><span>逐留出单位的预测误差</span></a></li>
+          </ul>
+          <p class="repo-proof">v0.3.0 发布记录显示，21 个数据、模型与图版文件的 SHA-256 一致，8 项软件测试通过。</p>
+        </article>
       </div>
     </div>
   </section>
