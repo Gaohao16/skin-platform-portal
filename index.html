@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07121d">
+  <meta name="description" content="器官芯片驱动的皮肤组织虚拟世界模型实验室综合平台，展示 SKIN ATELIER、皮肤图谱、组织预测模型、多模态数据索引及 GitHub 数字资产仓库。">
+  <title>SKIN LAB PLATFORM · 器官芯片驱动的皮肤组织虚拟世界模型实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307121d'/%3E%3Cpath d='M14 23 32 14 50 23 32 32Z M14 32 32 41 50 32 M14 41 32 50 50 41' fill='none' stroke='%2378ddcf' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a class="brand" href="#overview">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 13 20 5 36 13 20 21Z M4 21 20 29 36 21 M4 29 20 37 36 29"/>
+      </svg>
+      <span>
+        <span class="brand-title">SKIN LAB <b>PLATFORM</b></span>
+        <span class="brand-sub">器官芯片驱动的皮肤组织虚拟世界模型实验室</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="平台主导航">
+      <a href="#overview" class="active" aria-current="location">总览与架构</a>
+      <a href="#digital-twin">3D 数字孪生</a>
+      <a href="#data-catalog">多模态数据索引</a>
+      <a href="#repositories">GitHub 数字资产</a>
+      <a href="#atlas">皮肤参考图谱</a>
+      <a href="#world-model">组织世界模型</a>
+    </nav>
+    <div class="topbar-cta">
+      <span class="pill-badge">同步更新 · 2026-11-25</span>
+      <a class="btn primary sm" href="./atelier/index.html" target="_blank" rel="noopener" aria-label="在新窗口打开 SKIN ATELIER 三维实验室"><span class="cta-wide">全屏进入 SKIN ATELIER ↗</span><span class="cta-compact">3D 演示 ↗</span></a>
+    </div>
+  </header>
+
+  <!-- Section 1: Overview & Six Modules -->
+  <section id="overview" class="band hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">MULTIMODAL SKIN ORGAN-ON-A-CHIP &amp; WORLD MODEL PLATFORM</div>
+          <h1>器官芯片驱动的<span>皮肤组织虚拟世界模型</span>实验室</h1>
+          <p class="hero-lead">
+            依托顾忠泽、陈早早团队器官芯片基础，联合东南大学有关平台与江苏艾玮得生物科技有限公司，统筹基因转录、蛋白代谢、电学电化学、光学成像、声学成像与多模态 AI 六大专业模块，以<strong>皮肤屏障损伤与修护</strong>为首期示范，构建“标准化皮肤芯片—纵向无损监测—平行组学锚定—事前锁定预测—独立芯片盲测回验”一体化研究平台。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#digital-twin">体验 3D 数字孪生实验室</a>
+            <a class="btn" href="#data-catalog">检索 135 项皮肤数据源</a>
+            <a class="btn" href="#atlas">浏览联合与独立皮肤图谱</a>
+            <a class="btn" href="#world-model">查看世界模型 v0.3.0 基线</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-visual-head">
+            <strong>六大模块一体化闭环总体架构</strong>
+          </div>
+          <button type="button" class="figure-frame" data-lightbox-src="assets/figures/lab_closed_loop.png" data-lightbox-title="器官芯片驱动的自动化皮肤实验室六大模块一体化闭环总体架构" data-lightbox-cap="A 组主观测芯片用于 0h–7d 电光声纵向监测，B 组同批平行芯片在关键时间点提供转录、蛋白与脂质数据。模块六汇总两路数据进行预测，独立 V 组芯片用于盲测回验。图中约 94.5 万为申报阶段的参考规模，当前联合图谱 v1.0.0 包含 942,624 个细胞。">
+            <img src="assets/figures/lab_closed_loop.png" alt="六大模块一体化闭环总体架构">
+          </button>
+        </div>
+      </div>
+
+      <div class="outcomes" aria-labelledby="outcomes-heading">
+        <h2 id="outcomes-heading">平台成果展望</h2>
+        <div id="outcome-gallery" class="outcome-gallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1B: Six Modules Interactive Explorer -->
+  <section id="architecture" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">01 · MULTIMODAL SYSTEM ARCHITECTURE</div>
+        <h2>六大专业模块分工与多模态数据定位</h2>
+        <p>皮肤屏障维持与修复跨越细胞分子、非细胞角质层脂质/基质与宏观电阻/影像/力学多个尺度。点击下方任意模块，查看其负责团队、设备概算及与模块六的双向数据契约。</p>
+      </div>
+
+      <div class="notice-banner">
+        <div>
+          <strong>单细胞数据的准确定位：</strong>单细胞转录组只是本实验室六类数据模态之一，无法直接替代角质层脂质与基质蛋白生化定量（模块二），也无法取代同一芯片上的连续电光声功能追踪（模块三至五）。硬件就位前率先建成全周期单细胞参考图谱，目的是为全平台提前锚定高精度的<strong>“细胞身份与谱系坐标层”</strong>，供未来多模态实测数据直接挂接融合。
+        </div>
+      </div>
+
+      <div class="modules-layout">
+        <div id="module-cards" class="module-cards"></div>
+        <aside id="module-detail" class="mod-detail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Embedded Live 3D SKIN ATELIER -->
+  <section id="digital-twin" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">02 · 3D INTERACTIVE DIGITAL TWIN</div>
+        <h2>SKIN ATELIER：自动化皮肤实验室三维数字孪生</h2>
+        <p>直接内嵌可实时交互的 3D WebGL 概念数字孪生系统：三大功能区、十台核心工位、十二步“芯片配对—电光声纵向监测—事前预测锁定—独立芯片盲测回验”主线，并支持批间漂移人工复核与高不确定性追加组学采样场景演练。</p>
+      </div>
+
+      <div class="twin-shell">
+        <div class="twin-bar">
+          <div class="twin-bar-left">
+            <span class="live-dot"></span>
+            <strong>SKIN ATELIER 实时交互视图</strong>
+            <span style="color:var(--text-dim)">｜ 拖动旋转 · 点击 01–10 工位近景检视 · 底部控制 12 步闭环播放</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="reload-twin" class="btn sm">重新载入 3D 场景</button>
+            <a class="btn primary sm" href="./atelier/index.html" target="_blank" rel="noopener">新窗口全屏演示 ↗</a>
+          </div>
+        </div>
+        <div class="twin-frame-wrap">
+          <iframe id="twin-iframe" src="./atelier/index.html" title="SKIN ATELIER 3D 交互式自动化皮肤实验室" loading="lazy"></iframe>
+        </div>
+        <div class="twin-tips">
+          <div><b>场景 1 · 正常运行闭环</b>完整演示 A 组主芯片纵向无损监测、B 组平行芯片拐点取样、第 06 步 SHA-256 事前预测锁定与 V 组独立芯片盲测回验。</div>
+          <div><b>场景 2 · 批间漂移与人工复核</b>模拟参考芯片基线 TEER 偏离放行阈值时自动暂停建模采样，点击“模拟基线复核与恢复通过”后恢复执行。</div>
+          <div><b>场景 3 · 高不确定性触发追加锚定</b>当世界模型识别候选修护浓度区间不确定性偏高时，自动向 B 组平行芯片追加转录与脂质锚定任务。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Searchable 135-Entry Multimodal Data Catalog -->
+  <section id="data-catalog" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">03 · MULTIMODAL SKIN DATA CATALOG</div>
+        <h2>皮肤多模态公开数据资产索引（135 项实时检索）</h2>
+        <p>直接同步自工作区 <code>皮肤数据资源索引.tsv</code> 全部 135 条人工核查记录，涵盖单细胞/空间、蛋白/脂质、无标记光学/声学影像、屏障生理力学、类器官/工程皮肤与真实扰动数据，支持按类别筛选与关键词即时搜索。</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="search-box">
+          <input id="catalog-search" type="search" placeholder="搜索索引ID、GSE/E-MTAB 登录号、作者、主题或模态（如 OCT、TEWL、类器官、AD）…">
+        </div>
+        <div id="catalog-count" style="font-size:13px;color:var(--mint);font-family:var(--font-mono);"></div>
+      </div>
+
+      <div id="cat-chips" class="cat-chips"></div>
+
+      <div class="catalog-wrap">
+        <div class="catalog-scroll">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th style="width:74px;">ID</th>
+                <th style="width:136px;">主分类</th>
+                <th style="width:270px;">数据资源或关联论文</th>
+                <th style="width:135px;">登录号 / 年份</th>
+                <th style="width:210px;">主要数据类型与规模</th>
+                <th>可用证据与复用边界</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+        <div class="catalog-footer">
+          <span id="catalog-page-info"></span>
+          <div style="display:flex;gap:8px;">
+            <button id="cat-prev" class="btn sm">上一页</button>
+            <button id="cat-next" class="btn sm">下一页</button>
+            <button id="cat-show-all" class="btn sm">展开全部匹配</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="repositories" class="band" aria-labelledby="repo-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">04 · GITHUB REPOSITORIES</div>
+        <h2 id="repo-heading">GitHub 数字资产仓库</h2>
+        <p>从网页成果进入带版本的图谱、代码与验证记录。复现从指定版本开始，按仓库说明获取对应数据和环境。GitHub 访问权限由仓库管理。</p>
+      </div>
+      <div class="repo-grid">
+        <article class="repo-card">
+          <div class="repo-header">
+            <div>
+              <p class="repo-kind">皮肤参考图谱与新文库接入</p>
+              <h3><a href="https://github.com/Gaohao16/skin-automation-lab" target="_blank" rel="noopener">Gaohao16 / skin-automation-lab</a></h3>
+            </div>
+          </div>
+          <div class="repo-versions" aria-label="图谱与代码版本">
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-automation-lab/releases/tag/v1.0.0" target="_blank" rel="noopener">图谱与权重 v1.0.0</a>
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-automation-lab/releases/tag/v1.0.1" target="_blank" rel="noopener">接入代码 v1.0.1</a>
+          </div>
+          <ul class="repo-files" aria-label="图谱仓库复现文件">
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/docs/REPRODUCE.md" target="_blank" rel="noopener"><code>docs/REPRODUCE.md</code><span>复现步骤与新文库接入</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/pipeline/map_query.py" target="_blank" rel="noopener"><code>pipeline/map_query.py</code><span>固定参考映射代码</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/environment/windows-py311-cu128.lock" target="_blank" rel="noopener"><code>windows-py311-cu128.lock</code><span>Python 与 CUDA 依赖锁</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/catalog/identity_hierarchy.csv" target="_blank" rel="noopener"><code>catalog/identity_hierarchy.csv</code><span>谱系、类型与亚型计数源表</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-automation-lab/blob/v1.0.1/validation/clean_install_mapping.json" target="_blank" rel="noopener"><code>validation/clean_install_mapping.json</code><span>独立安装验证记录</span></a></li>
+          </ul>
+          <p class="repo-proof">v1.0.1 独立安装后，384 个示例细胞的标签与参考坐标逐项一致，7 项回归测试通过。</p>
+        </article>
+        <article class="repo-card">
+          <div class="repo-header">
+            <div>
+              <p class="repo-kind">皮肤组织预测与留出评价</p>
+              <h3><a href="https://github.com/Gaohao16/skin-tissue-world-model" target="_blank" rel="noopener">Gaohao16 / skin-tissue-world-model</a></h3>
+            </div>
+          </div>
+          <div class="repo-versions" aria-label="模型与图版版本">
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-tissue-world-model/releases/tag/v0.3.0" target="_blank" rel="noopener">模型基线 v0.3.0</a>
+            <a class="btn sm" href="https://github.com/Gaohao16/skin-tissue-world-model/tree/v0.3.1" target="_blank" rel="noopener">轨迹图版 v0.3.1</a>
+          </div>
+          <ul class="repo-files" aria-label="组织模型仓库复现文件">
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/README.md" target="_blank" rel="noopener"><code>README.md</code><span>模型训练、调用与图版重建</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/scripts/train_joint_model.py" target="_blank" rel="noopener"><code>scripts/train_joint_model.py</code><span>联合模型训练代码</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/data/joint/sources.json" target="_blank" rel="noopener"><code>data/joint/sources.json</code><span>训练输入与来源清单</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/results/joint_v1/reproduction_sha256.tsv" target="_blank" rel="noopener"><code>results/joint_v1/reproduction_sha256.tsv</code><span>复现文件的 SHA-256 对照</span></a></li>
+            <li><a href="https://github.com/Gaohao16/skin-tissue-world-model/blob/v0.3.0/results/joint_v1/rna_error_by_unit.csv" target="_blank" rel="noopener"><code>results/joint_v1/rna_error_by_unit.csv</code><span>逐留出单位的预测误差</span></a></li>
+          </ul>
+          <p class="repo-proof">v0.3.0 发布记录显示，21 个数据、模型与图版文件的 SHA-256 一致，8 项软件测试通过。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Full-Cycle Skin Reference Atlases -->
+  <section id="atlas" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">05 · SKIN REFERENCE ATLASES</div>
+        <h2>皮肤参考图谱</h2>
+        <p>联合图谱将人体皮肤、皮肤类器官和工程化 3D 皮肤放在同一坐标中。三套独立图谱分别展示人体年龄覆盖、类器官发育和工程化模型组成。每套图谱均配有整合方法评测附图。</p>
+      </div>
+
+      <div id="atlas-tabs" class="atlas-tabs" role="tablist" aria-label="皮肤参考图谱"></div>
+
+      <div class="atlas-panel" id="atlas-panel" role="tabpanel" aria-labelledby="atlas-tab-joint">
+        <div class="atlas-meta-bar">
+          <div>
+            <h3 id="atlas-title"></h3>
+            <p id="atlas-desc"></p>
+          </div>
+        </div>
+        <div id="atlas-stats" class="atlas-stats-row"></div>
+        <div id="atlas-view-toggle" class="sub-toggle atlas-views" role="group" aria-label="该图谱的主图与附图"></div>
+        <button type="button" id="atlas-fig-frame" class="figure-frame" aria-describedby="atlas-caption">
+          <img id="atlas-img" alt="">
+        </button>
+        <div id="atlas-caption" class="fig-caption"></div>
+      </div>
+
+      <div class="cell-type-comparison" aria-labelledby="cell-type-heading">
+        <h3 id="cell-type-heading">三种皮肤体系的细胞分类与数量</h3>
+        <p class="cell-type-note">按联合图谱 v1.0.0 的谱系（L1）、细胞类型（L2）和亚型原标签（L3）统计。沿用上一级名称的细胞计入上一级。表中 0 表示本图谱在该体系未记录对应标签。</p>
+        <div id="cell-type-summary" class="cell-type-summary"></div>
+        <div class="cell-type-toolbar">
+          <h4>各谱系、类型与亚型的细胞数</h4>
+          <div id="cell-type-levels" class="sub-toggle" role="group" aria-label="选择分类表的展开层级">
+            <button type="button" data-show-level="1" class="active" aria-pressed="true">谱系</button>
+            <button type="button" data-show-level="2" aria-pressed="false">展开至类型</button>
+            <button type="button" data-show-level="3" aria-pressed="false">展开至亚型</button>
+          </div>
+        </div>
+        <div class="cell-type-table-wrap" role="region" aria-label="按谱系、类型与亚型分类的计数表" tabindex="0">
+          <table id="cell-type-table" class="cell-type-table" aria-label="人体、类器官与工程化 3D 皮肤细胞数"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Skin Tissue Virtual World Model -->
+  <section id="world-model" class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">06 · SKIN TISSUE VIRTUAL WORLD MODEL</div>
+        <h2>皮肤组织虚拟世界模型：从 v0.3.0 实测基线到 L1–L3 全模态闭环</h2>
+        <p>遵循“先总览、再机理、后留出检验、再平台演进”的科学路径，完整展示不完全多模态共享编码（z₁–z₃）、岭回归变化量转移（Forecast = x₀ + Δx）、诚实留出评价结果及面向六大模块的 L1–L3 升级框架。</p>
+      </div>
+
+      <div id="wm-tabs" class="tab-bar" role="tablist"></div>
+
+      <div class="wm-grid">
+        <div class="atlas-panel">
+          <div style="margin-bottom:14px;">
+            <h3 id="wm-title" style="margin:0 0 4px;font-size:19px;"></h3>
+            <p id="wm-desc" style="margin:0;font-size:13.5px;color:var(--text-dim);"></p>
+          </div>
+          <button type="button" id="wm-fig-frame" class="figure-frame" aria-describedby="wm-caption">
+            <img id="wm-img" src="" alt="">
+          </button>
+          <div id="wm-caption" class="fig-caption"></div>
+        </div>
+
+        <aside class="bench-card">
+          <h3>v0.3.0 留出验证定量对照（MAE 越低越准）</h3>
+          <p class="desc">基于 8 个公开系列、77 文库/切片、73 组织状态与 28 纵向配对；在完整留出的 4 个单位、11 个后续观测（8 项组织 RNA 程序）上与简单基线平行评价：</p>
+
+          <div class="bar-row">
+            <div class="bar-meta"><span>同条件训练样本同日均值（群体基线）</span><strong>0.3353</strong></div>
+            <div class="bar-track"><div class="bar-fill mint" style="width:42%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>打乱空间邻接对照模型</span><strong>0.4579</strong></div>
+            <div class="bar-track"><div class="bar-fill cyan" style="width:57%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>联合组织模型 v0.3.0（完整输入）</span><strong>0.4716</strong></div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:59%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>沿用起始状态不变（无预测基线）</span><strong>0.7998</strong></div>
+            <div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div>
+          </div>
+
+          <div class="case-box">
+            <strong>留出类器官 DSP-GFP 直观案例：</strong><br>
+            第 6 天实测间质基质分数 <code>1.30</code> → 模型预测第 133 天升至 <code>5.15</code> → 实际测得 <code>7.28</code>（准确预测上升方向，但低估幅度；训练细胞系 WA25 同日均值 <code>7.23</code> 在该例更接近实测）。
+          </div>
+
+          <div class="case-box" style="border-color:var(--border-strong);margin-top:12px;">
+            <strong style="color:var(--mint);">基线揭示的平台建设必然性：</strong><br>
+            21 个核心文件与 8 项单元测试全部通过端到端 SHA-256 复现；但纯公开数据仅 28 对且缺乏同芯片配对屏障功能实测，无法超越群体同日均值——正需依托本实验室产出高密度“电光声 + 平行多组学”配对数据，推动模型演进至 L2–L3。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>SKIN LAB PLATFORM · 器官芯片驱动的皮肤组织虚拟世界模型实验室</strong>
+    </div>
+  </footer>
+
+  <!-- Universal High-Res Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清图片检视器">
+    <div class="lightbox-bar">
+      <h3 id="lb-title"></h3>
+      <div class="lightbox-actions">
+        <button id="lb-zoom" class="btn sm">放大至 165%</button>
+        <button id="lb-close" class="btn primary sm">关闭 (Esc)</button>
+      </div>
+    </div>
+    <div id="lb-stage" class="lightbox-stage">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div id="lb-cap" class="lightbox-cap"></div>
+  </div>
+
+  <script src="data/catalog-data.js"></script>
+  <script src="data/outcomes.js"></script>
+  <script src="data/atlas-cell-types.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

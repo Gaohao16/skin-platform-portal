@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07121d">
+  <meta name="description" content="SKIN ATELIER：器官芯片驱动的皮肤组织虚拟世界模型实验室。六大模块、十台工位、十二步预测回验闭环的交互式概念数字孪生。">
+  <title>SKIN ATELIER · 器官芯片驱动的皮肤组织虚拟世界模型实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307121d'/%3E%3Cpath d='M14 23 32 14 50 23 32 32Z M14 32 32 41 50 32 M14 41 32 50 50 41' fill='none' stroke='%2378ddcf' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/three.min.js"></script><script defer src="vendor/OrbitControls.js"></script>
+  <script defer src="src/data.js"></script><script defer src="src/scene.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+ <header class="masthead">
+  <a class="brand" href="./" aria-label="SKIN ATELIER 首页"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 13 20 5 36 13 20 21Z M4 21 20 29 36 21 M4 29 20 37 36 29"/></svg><span>SKIN <b>ATELIER</b><small>器官芯片驱动的皮肤组织虚拟世界模型实验室</small></span></a>
+  <div class="project-context"><span>六大模块 / 共用实验平台</span><strong>6,000 万元级平台架构概念</strong></div>
+ </header>
+ <main>
+  <section class="workspace" aria-label="交互式三维实验室">
+   <div class="toolbar">
+    <div class="view-tools"><button id="home" class="selected">全局</button><button id="pan" aria-pressed="false">平移</button><button id="zoom-in" aria-label="放大实验室">＋</button><button id="zoom-out" aria-label="缩小实验室">−</button><button id="follow" aria-pressed="false">镜头跟随</button></div>
+    <label class="scenario-label"><span>运行场景</span><select id="scenario" aria-label="运行场景"><option value="normal">正常运行：屏障损伤与修护闭环</option><option value="drift">参考芯片批间漂移 · 人工复核</option><option value="uncertainty">高不确定性触发 · 追加平行组学采样</option></select></label>
+   </div>
+   <div id="stage"><div id="webgl-error" hidden>三维画面等待 WebGL 支持。请在 Chrome 中开启图形加速后重新载入。</div></div>
+   <div id="markers" aria-label="点击编号查看工位"></div>
+   <div class="scene-caption"><span class="live-dot"></span><span id="view-label">全局浏览</span><span class="gesture-hint">拖动旋转 · 右键平移 · 滚轮缩放</span></div>
+   <div class="zone-key"><span><i class="z1"></i>01 芯片培养与受控扰动</span><span><i class="z2"></i>02 同芯片纵向无损监测</span><span><i class="z3"></i>03 平行锚定与 AI 中枢</span></div>
+   <div id="scene-action" class="scene-action"><span id="object-token">Chip-ID / 配对登记</span><strong id="physical-action">载具在登记位等待扫描</strong><div class="action-progress"><i id="physical-progress"></i></div></div>
+   <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+  <aside class="sidebar" aria-label="皮肤芯片多模态遥测与回验面板">
+   <section class="task-panel">
+    <div class="panel-overline">TASK / 人源皮肤器官芯片</div><div class="task-heading"><h1>屏障损伤与修护</h1><span id="status" class="badge">准备</span></div>
+    <div class="cohort-row"><span><i class="dot-a"></i>A 组 / 纵向无损</span><span><i class="dot-b"></i>B 组 / 平行锚定</span></div>
+    <div class="identity"><span>供体 <b>SK-D017</b></span><span>批次 <b>R01</b></span><span>示意台账</span></div>
+    <div id="modalities" class="modalities"></div>
+    <div class="chart-heading"><h2>屏障恢复轨迹</h2><span>TEER · 基线归一化</span></div>
+    <svg id="chart" viewBox="0 0 306 175" role="img" aria-label="D0至D7屏障恢复示意曲线"></svg>
+    <div class="chart-legend"><span><i class="forecast"></i>事前锁定预测与不确定性区间</span><span><i class="baseline"></i>群体同日均值基线</span><span><i class="measured"></i>独立芯片盲测实测点 · 示意</span></div>
+    <div id="lock-card" class="lock-card"><span id="lock-label">预测清单等待锁定</span><code id="lock-hash">D1–D7 · 时间戳与 SHA-256</code></div>
+    <div id="error-summary" class="error-summary" hidden></div>
+    <div id="exception" class="exception" hidden><strong id="exception-title"></strong><p id="exception-copy"></p><button id="approve">模拟基线复核与恢复通过</button></div>
+    <div id="additional" class="additional" hidden><strong>追加平行锚定任务</strong><p id="additional-copy"></p></div>
+   </section>
+   <section id="inspector" class="inspector" hidden aria-label="工位说明与单台演示">
+    <div class="inspector-head"><span id="device-module"></span><button id="close-device" aria-label="关闭工位近景">×</button></div>
+    <div class="device-title"><b id="device-number"></b><h2 id="device-name"></h2></div>
+    <p id="device-about"></p><dl><dt>接收</dt><dd id="device-in"></dd><dt>交付</dt><dd id="device-out"></dd></dl>
+    <div id="device-actions" class="device-actions"></div>
+    <button id="device-play" class="primary">演示本台动作</button><button id="device-return" class="quiet">返回全局</button>
+   </section>
+   <section class="ledger"><div class="ledger-heading"><h2>流转与状态</h2><button id="download" aria-label="导出本次示意运行记录">导出记录</button></div><ol id="event-log" aria-live="polite"></ol><p>独立验证芯片 V 组随同批次启动，以编码遮蔽进入回验。</p></section>
+  </aside>
+ </main>
+ <section class="timeline" aria-label="十二步闭环主线">
+  <div class="step-context"><div><span id="step-index">01 / 12</span><h2 id="step-title">芯片建账配对</h2></div><p id="step-copy"></p><span id="bio-time">D0 · 建账</span></div>
+  <nav id="steps" aria-label="十二步定位"></nav>
+  <div class="transport"><button id="play" class="primary">播放完整闭环</button><button id="restart">从头开始</button><button id="previous" aria-label="上一步">‹</button><input id="seek" aria-label="闭环时间轴" type="range" min="0" max="360" value="0" step="0.1"><button id="next" aria-label="下一步">›</button><span id="elapsed">00:00 / 06:00</span><select id="speed" aria-label="演示倍速"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+ </section>
+ <footer>概念数字孪生演示 · 展示六大模块协同架构与事前预测回验流程（曲线与读数为流程示意，不代表实测疗效结果）</footer>
+ <noscript>本交互演示通过 JavaScript 绘制三维场景。请启用 JavaScript 后载入。</noscript>
+</body></html>
